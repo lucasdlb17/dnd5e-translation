@@ -1,0 +1,42 @@
+{
+  "id": "dnd5e-ptbr",
+  "title": "Tradução de D&D5e Pt-BR",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "description": "<p>Tradução do sistema Dungeons and Dragons 5ª Edição do Foundry VTT para Português Brasileiro.</p>",
+  "authors": [
+    {
+      "name": "lucasdlb17",
+      "email": "lucasdiaslimabraga@hotmail.com",
+      "url": "https://github.com/lucasdlb17",
+      "discord": "lucasdlb17",
+      "flags": {}
+    }
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "flags": {
+    "canUpload": true
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0.6",
+          "verified": "6.1.2"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/lucasdlb17/dnd5e-translation"
+}
