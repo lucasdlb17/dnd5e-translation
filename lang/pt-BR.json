@@ -10,8 +10,10 @@
 "TYPES.Actor": {
   "character": "Personagem",
   "characterPl": "Personagens",
-  "encounter": "Encountro",
-  "encounterPl": "Encountros",
+  "encounter": "Encontro",
+  "encounterPl": "Encontros",
+  "faction": "Facção",
+  "factionPl": "Facções",
   "group": "Grupo",
   "groupPl": "Grupos",
   "npc": "Personagem Não Jogador",
@@ -56,6 +58,8 @@
   "racePl": "Espécies",
   "raceLegacy": "Raça",
   "raceLegacyPl": "Raças",
+  "renown": "Renome",
+  "renownPl": "Renomes",
   "spell": "Magia",
   "spellPl": "Magias",
   "subclass": "Subclasse",
@@ -67,6 +71,7 @@
 },
 
 "TYPES.RegionBehavior": {
+    "dnd5e.antimagic": "Antimagia",
   "dnd5e.applyActiveEffect": "Aplicar Efeito Ativo (5e)",
   "dnd5e.difficultTerrain": "Terreno Difícil",
   "dnd5e.rotateArea": "Rotacionar Área"
@@ -74,9 +79,10 @@
 
 "TYPES.HINTS": {
   "RegionBehavior": {
-    "dnd5e.applyActiveEffect": "Aplicar Efeitos Ativos a Fichas enquanto elas estiverem dentro da Região e atendam a certos critérios.",
+    "dnd5e.antimagic": "Impeça que quaisquer habilidades ou itens mágicos sejam utilizados dentro da Região.",
+    "dnd5e.applyActiveEffect": "Aplicar Efeitos Ativos a Tokens enquanto eles estiverem dentro da Região e atendam a certos critérios.",
     "dnd5e.difficultTerrain": "Marcar uma região como terreno difícil e definir seu tipo e quem ela afeta.",
-    "dnd5e.rotateArea": "Rotacionar fichas, peças, paredes e outros objetos em torno de um ponto central de pivô."
+    "dnd5e.rotateArea": "Rotacionar tokens, peças, paredes e outros objetos em torno de um ponto central de pivô."
   }
 },
 
@@ -129,26 +135,26 @@
   },
   "Formatter": {
     "Attack": {
-      "AdvantageMode": "{name} Attack Advantage Mode",
+      "AdvantageMode": "Modo de Vantagem de Ataque de {name}",
       "Bonus": "Bônus de Ataque de {name}",
       "Maximum": "Rolagem Máxima de Ataque de {name}",
       "Minimum": "Rolagem Mínima de Ataque de {name}"
     },
     "Check": {
-      "AdvantageMode": "{name} Check Advantage Mode",
+      "AdvantageMode": "Modo de Vantagem de Teste de {name}",
       "Bonus": "Bônus de Teste de {name}",
       "Maximum": "Rolagem Máxima de Teste de {name}",
       "Minimum": "Rolagem Mínima de Teste de {name}"
     },
     "Maximum": "{name} Máximo",
     "Save": {
-      "AdvantageMode": "{name} Save Advantage Mode",
+      "AdvantageMode": "Modo de Vantagem de Salvaguarda de {name}",
       "Bonus": "Bônus de Salvaguarda de {name}",
       "Maximum": "Rolagem Máxima de Salvaguarda de {name}",
       "Minimum": "Rolagem Mínima de Salvaguarda de {name}",
       "Proficiency": "Proficiência de {name}"
     },
-    "Score": "Valor de {ability}"
+    "Score": "Valor de {name}"
   },
   "SECTIONS": {
     "Bonuses": {
@@ -434,7 +440,7 @@
   }
 },
 
-"DND5E.Add": "Add",
+"DND5E.Add": "Adicionar",
 "DND5E.AdditionalControls": "Controles Adicionais",
 "DND5E.AdditionalSettings": "Configurações Adicionais",
 "DND5E.Advanced": "Avançado",
@@ -474,14 +480,14 @@
         "label": "Máximo"
       },
       "points": {
-        "label": "Pontos",
-        "hint": "Número de pontos que podem ser atribuídos a qualquer valor de habilidade desbloqueado.",
         "decrease": "Diminuir Pontos",
-        "increase": "Aumentar Pontos"
+        "hint": "Número de pontos que podem ser atribuídos a qualquer valor de habilidade desbloqueado.",
+        "increase": "Aumentar Pontos",
+        "label": "Pontos"
       },
       "recommendation": {
         "hint": "A habilidade Dádiva Épica é recomendada por esta classe.",
-        "label": "Recommendação"
+        "label": "Recomendação"
       }
     },
     "Hint": "Permite que o jogador aumente um ou mais habilidades ou escolha um talento opcional.",
@@ -561,7 +567,7 @@
   "HitPoints": {
     "Action": {
       "RollClass": "Rolar Pontos de Vida do {class}",
-      "Roll": "Rolar {die}"
+      "RollDie": "Rolar {die}"
     },
     "Average": "Média",
     "Breakdown": {
@@ -661,7 +667,11 @@
     }
   },
   "ItemGrant": {
-    "Details": "Detalhes de Conceder",
+    "DefaultTitle": {
+      "ClassFeatures": "Características de Classe",
+      "SubclassFeatures": "Características de Subclasse"
+    },
+    "Details": "Conceder Detalhes",
     "DropHint": "Solte itens aqui para adicioná-los à lista concedida por este avanço.",
     "FIELDS": {
       "items": {
@@ -905,7 +915,7 @@
       "choices": {
         "hint": "Os seguintes traços serão apresentados como uma escolha para o jogador.",
         "label": "Escolhas",
-        "FIELDS": {
+        "element": {
           "count": {
             "label": "Contagem"
           },
@@ -945,7 +955,7 @@
         "Label": "Atualizar"
       }
     },
-    "TraitType": "Tipo de Característica",
+    "TraitType": "Tipo de Traço",
     "Title": "Traços"
   }
 },
@@ -1034,8 +1044,8 @@
     "UnarmoredMonk": "Defesa Sem Armadura (Monge)"
   },
   "Condition": {
-    "Positive": "Must have {type}",
-    "Negative": "Must not have {type}"
+    "Positive": "Precisa ter {type}",
+    "Negative": "Precisa não ter {type}"
   },
   "Configuration": "Configuração",
   "CurrentFormula": "Fórmula Atual",
@@ -1098,7 +1108,7 @@
         },
         "override": {
           "hint": "Valor que será usado no lugar da classe de armadura calculada, ignorando cobertura, escudo e quaisquer outros bônus.",
-          "label": "Override"
+          "label": "Substituir"
         },
         "shield": {
           "label": "Valor do Escudo Equipado"
@@ -1230,8 +1240,8 @@
   },
   "Message": "{name} recebeu {award}.",
   "NoDestinations": "Nenhum Destino Disponível",
-  "NoPrimaryParty": "Nenhum grupo primariamente definido, exibindo personagens atribuídos aos jogadores.",
-  "NotGMError": "O comando /award está disponível apenas para Mestres.",
+  "NoPrimaryParty": "Nenhuma party primariamente definida, exibindo personagens atribuídos aos jogadores.",
+  "NotGMError": "O comando /award está disponível apenas para GMs.",
   "UnrecognizedWarning": "Não foi possível analisar {commands}. O comando /award deve ser usado com valores de XP e moedas como '/award 10gp 50xp'."
 },
 "DND5E.Background": "Antecedente",
@@ -1240,8 +1250,8 @@
 "DND5E.BaseItem": "Item Base",
 
 "DND5E.BASE": {
-  "Image": "Image",
-  "Name": "Name"
+  "Image": "Imagem",
+  "Name": "Nome"
 },
 
 "DND5E.Bastion": {
@@ -1252,7 +1262,7 @@
   "Attack": {
     "Automatic": "Resolver automaticamente",
     "Formula": "Fórmula do Ataque",
-    "NoActorWarning": "Nenhum personagem selecionado como alvo do ataque. Selecione uma ficha ou abra a ficha do personagem.",
+    "NoActorWarning": "Nenhum personagem selecionado como alvo do ataque. Selecione um token ou abra a ficha do personagem.",
     "Resolve": "Resolver Ataque",
     "Result": {
       "Damaged": "{link} danificado no ataque.",
@@ -1284,7 +1294,7 @@
     },
     "enabled": {
       "hint": "Quando habilitado, os personagens dos jogadores terão acesso a uma nova aba Bastião em suas fichas de personagem ao atingirem o nível 5, podendo construir instalações e emitir ordens para elas.",
-      "label": "Habilitar Funcionalidade do Bastion"
+      "label": "Habilitar Funcionalidade do Bastião"
     },
     "reminder": {
       "hint": "Exiba um lembrete em chat quando o próximo turno de bastião deve ocorrer com base no avanço do tempo.",
@@ -1326,7 +1336,7 @@
 
 "DND5E.Biography": "Biografia",
 "DND5E.BiographyPublic": "Biografia Pública",
-"DND5E.BiopgrahyPublicEdit": "Editar Biografia Pública",
+"DND5E.BiographyPublicEdit": "Editar Biografia Pública",
 "DND5E.Bonds": "Vínculos",
 "DND5E.Bonus": "Bônus",
 "DND5E.BonusAction": "Ação Bônus",
@@ -1365,7 +1375,7 @@
     "Year": "Ano"
   },
   "Configuration": {
-    "DisabledMessage": "O Mestre deve habilitar a interface do calendário antes que ela possa ser usada pelos jogadores.",
+    "DisabledMessage": "O DM deve habilitar a interface do calendário antes que ela possa ser usada pelos jogadores.",
     "Hint": "Controle se o HUD do calendário é exibido e como ele funciona.",
     "Label": "Configura Calendário",
     "Name": "Calendário",
@@ -1412,7 +1422,7 @@
       "Afternoon": "Tarde",
       "Dawn": "Amanhecer",
       "Dusk": "Entardecer",
-      "Evening": "Manhã",
+      "Evening": "Anoitecer",
       "Label": "Tempo Aproximado",
       "Midnight": "Meia-Noite",
       "Morning": "Manhã",
@@ -1704,10 +1714,10 @@
       "weaponProf": {
         "mastery": {
           "bonus": {
-            "label": "Bônus de Domínio com Armas"
+            "label": "Bônus de Maestrias com Armas"
           },
           "value": {
-            "label": "Domínios com Armas"
+            "label": "Maestrias com Armas"
           }
         }
       }
@@ -1734,11 +1744,26 @@
   },
   "Activities": "Atividades",
   "Button": {
-    "rollAttack": "Ataque",
-    "rollCheck": "Teste de Habilidade",
-    "rollDamage": "Dano",
-    "rollFormula": "Rolagem",
-    "rollSave": "Salvaguarda"
+    "rollAttack": {
+      "Full": "Ataque",
+      "Short": "Ataque"
+    },
+    "rollCheck": {
+      "Full": "Teste de Habilidade",
+      "Short": "Teste"
+    },
+    "rollDamage": {
+      "Full": "Dano",
+      "Short": "Dano"
+    },
+    "rollFormula": {
+      "Full": "Rolagem",
+      "Short": "Rolagem"
+    },
+    "rollSave": {
+      "Full": "Salvaguarda",
+      "Short": "Salvaguarda"
+    }
   },
   "Deltas": {
     "Created": "Item Criado",
@@ -1757,6 +1782,7 @@
   },
   "Row": {
     "Actions": "Ações do Item",
+    "Additional": "Ações adicionais",
     "Items": "Itens",
     "Properties": "Propriedades do Item",
     "Roll": "Rolagem do Dado",
@@ -1972,7 +1998,10 @@
 "DND5E.CONCENTRATION": {
   "Abbreviation": "C",
   "Action": {
-    "Break": "Quebra de Concentração",
+    "Break": {
+      "Full": "Quebrar Concentração",
+      "Short": "Quebrar"
+    },
     "End": "Finalizar Concentração"
   },
   "Description": "Você está mantendo concentração nos efeitos de '{name}' {type}.",
@@ -1991,7 +2020,7 @@
           "bonus": { "label": "Bônus de Concentração" },
           "max": { "label": "Rolagem Máxima de Concentração" },
           "min": { "label": "Rolagem Mínima de Concentração" },
-          "mode": { "label": "Modo de Advantagem de Concentração" }
+          "mode": { "label": "Modo de Vantagem de Concentração" }
         }
       }
     }
@@ -2193,10 +2222,16 @@
     }
   },
   "Action": {
-    "ConsumeResource": "Consumir Recurso",
+    "ConsumeResource": {
+      "Full": "Consumir Recurso",
+      "Short": "Consumir"
+    },
     "Create": "Criar Alvo de Consumo",
     "Delete": "Deletar Alvo de Consumo",
-    "RefundResource": "Devolver Recurso"
+    "RefundResource": {
+      "Full": "Reembolsar Recurso",
+      "Short": "Reembolsar"
+    }
   },
   "Empty": "Nenhum consumo associado. Use o botão <i class=\"fas fa-plus\"></i> acima para adicionar metas de consumo.",
   "Scaling": {
@@ -2246,8 +2281,8 @@
     "ItemUses": {
       "Label": "Usos de Item",
       "NonEmbeddedHint": "Identificador ou UUID do item no compêndio que será vinculado automaticamente ao item correspondente na ficha.",
-      "PromptDecrease": "Consumir Item Use?",
-      "PromptIncrease": "Restaurar Item Use?",
+      "PromptDecrease": "Consumir Uso do Item?",
+      "PromptIncrease": "Restaurar Uso do Item?",
       "PromptHintDecrease": "Gastar <strong>{cost}</strong> {use} de {item} ({available} {availableUse} disponível).",
       "PromptHintIncrease": "Recuperar <strong>{cost}</strong> {use} de {item}.",
       "Warning": "usa em {name}"
@@ -2455,7 +2490,11 @@
     "Description": "{damageTypes} de ataques não {bypassTypes}",
     "DescriptionShort": "Ignorado por Fontes {type}",
     "Hint": "Essas propriedades da arma ignoram a resistência a danos físicos.",
-    "Label": "Excessões Físicas"
+    "Label": "Exceções Físicas"
+  },
+  "Resistance": {
+    "Falling": "Caindo",
+    "UniqueCategory": "Tipos Únicos"
   },
   "Scaling": {
     "Half": "Cada Outro Círculo",
@@ -2464,7 +2503,7 @@
     "Whole": "Todo Círculo",
     "WholeCantrip": "Escalonamento de Truque"
   },
-  "Title": "Damage",
+  "Title": "Dano",
   "Type": {
     "Acid": "Ácido",
     "Bludgeoning": "Concussivo",
@@ -2508,7 +2547,7 @@
 },
 "DND5E.DamageModification": {
   "Label": "Modificação de Dano",
-  "Hint": "Fórmulas para quantidades que serão adicionadas aos danos digitados aplicados a esse ator. Valores negativos reduzirão os danos causados.",
+  "Hint": "Fórmulas para quantidades que serão adicionadas aos dano com tipo específico aplicados a esse ator. Valores negativos reduzirão os danos causados.",
   "BypassHint": "Essas propriedades da arma ignorarão a modificação de danos para danos físicos.",
   "Formatter": "{name} Modificação de Dano"
 },
@@ -2571,7 +2610,7 @@
 "DND5E.Die": "Dado",
 "DND5E.Dimensions": "Dimensões",
 "DND5E.Disadvantage": "Desvantagem",
-"DND5E.Discord": "Discórdia",
+"DND5E.Discord": "Discord",
 "DND5E.Disclaimer": "Aviso",
 "DND5E.DisplayCard": "Exibir no chat",
 "DND5E.DistAny": "Qualquer",
@@ -2631,12 +2670,12 @@
 "DND5E.Effect": "Efeito",
 "DND5E.EFFECT": {
   "Action": {
-    "AddChange": "Add Change",
-    "Apply": "Apply",
+    "AddChange": "Adicionar Alteração",
+    "Apply": "Aplicar",
     "CreateEffect": "Criar Efeito",
     "DeleteEffect": "Deletar Efeito",
     "DeleteChange": "Deletar Mudança",
-    "DisableEffect": "Disabilitar Efeito",
+    "DisableEffect": "Desabilitar Efeito",
     "DissociateEffect": "Desassociar Efeito",
     "EditChange": "Editar Mudança",
     "EditEffect": "Editar Efeito",
@@ -2709,8 +2748,17 @@
     "Configuration": "Configuração de Alteração",
     "Group": {
       "Custom": "Personalizado",
+      "DamageApplicationOptions": "Opções de Aplicação de Danos",
       "Rules": "Regras",
       "Standard": "Padrão"
+    },
+    "Key": {
+      "Attack": "Jogadas de Ataque",
+      "Check": "Testes de Habilidade",
+      "D20": "Testes D20",
+      "Damage": "Rolagens de Dano",
+      "Healing": "Rolagens de Cura",
+      "Save": "Salvaguardas"
     },
     "Label": "Alteração",
     "Title": "{effect} Alteração #{number}",
@@ -2721,11 +2769,23 @@
       "Bonus": {
         "Label": "Bônus"
       },
+      "DowngradeImmunityResistance": {
+        "Label": "Redução de Imunidade e Resistência"
+      },
+      "IgnoreImmunity": {
+        "Label": "Ignorar Imunidade"
+      },
+      "IgnoreResistance": {
+        "Label": "Ignorar Resistência"
+      },
+      "IgnoreVulnerability": {
+        "Label": "Ignorar Vulnerabilidade"
+      },
       "Maximum": {
-        "Label": "Máximo do Lançamento"
+        "Label": "Rolagem Máxima"
       },
       "Minimum": {
-        "Label": "Mínimo do Lançamento"
+        "Label": "Rolagem Mínima"
       }
     }
   },
@@ -2770,8 +2830,8 @@
     "Target": "Alvo"
   },
   "RIDER": {
-    "Activity": "Atividade Cavaleiro Encantado",
-    "Effect": "Efeito Cavaleiro Encantado",
+    "Activity": "Atividade Acoplada de Encantamento",
+    "Effect": "Efeito Acoplado de Encantamento",
     "FIELDS": {
       "rider": {
         "statuses": {
@@ -2794,10 +2854,11 @@
     "Unavailable": "Indisponível"
   },
   "Suppressed": {
-    "Hint": "O item de origem deve estar equipado ou afinado para ativar estes"
+    "Hint": "O item de origem deve estar equipado ou sintonizado para ativar estes"
   },
   "Tab": "Efeitos",
   "Warning": {
+    "DependentsWithoutGM": "A remoção de {name} também remove itens, atividades ou efeitos associados e requer um GM ativo.",
     "RollCondition": "As condições de efeito não podem fazer referência a propriedades 'roll.'. Mova essa condição para as alterações individuais do efeito a ser aplicado.",
     "StatusCondition": "Efeitos que conferem estados não podem, simultaneamente, estar condicionados a estados. Mova essa condição para as alterações individuais para que o efeito seja aplicado."
   }
@@ -2873,7 +2934,7 @@
       "Delete": "Deletar Encantamento",
       "Dissociate": "Dissociar Encantamento"
     },
-    "Active": "{name} (active)",
+    "Active": "{name} (ativo)",
     "Empty": "Nenhum encantamento associado. Use o botão <i class=\"fas fa-plus\"></i> acima para criar um, ou selecione um encantamento existente no menu suspenso."
   },
   "Hint": "Aplique um encantamento a um item que modifique seus atributos ou funcionalidade.",
@@ -2887,7 +2948,7 @@
     "ConcentrationEnded": "Não é possível aplicar este encantamento porque a concentração terminou.",
     "MissingProperty": "O item deve ter uma dessas propriedades para ser encantado: {validProperties}.",
     "NoMagicalItems": "Itens que já são mágicos não podem ser encantados.",
-    "NoTargetActor": "Para encantar a partir de um compêndio, é necessário atribuir um personagem ou selecionar um marcador.",
+    "NoTargetActor": "Para encantar a partir de um compêndio, é necessário atribuir um personagem ou selecionar um token.",
     "NoSubtype": "Apenas itens {allowedType} podem ser encantados por este encantamento, mas este item não tem um subtipo.",
     "WrongType": "Itens {incorrectType} não podem ser encantados por este encantamento, apenas itens {allowedType} são permitidos."
   }
@@ -2910,6 +2971,21 @@
     "magical": {
       "hint": "Este encantamento é mágico e deve ser desabilitado quando a magia não estiver disponível.",
       "label": "Mágico"
+    },
+    "rider": {
+      "activities": {
+        "hint": "Essas atividades adicionais serão incorporadas ao item encantado quando este encantamento for aplicado, e removidas quando o encantamento for removido.",
+        "label": "Atividades Adicionais"
+      },
+      "effects": {
+        "hint": "Esses efeitos adicionais serão incorporados ao item encantado quando este encantamento for aplicado, e removidos quando o encantamento for removido.",
+        "label": "Efeitos Adicionais"
+      },
+      "items": {
+        "hint": "Estes itens adicionais serão acrescentados à criatura quando um de seus itens for encantado, e serão removidos caso o encantamento seja, em algum momento, removido.",
+        "label": "Itens Adicionais"
+      },
+      "label": "Anexado"
     }
   },
   "Items": {
@@ -2921,6 +2997,9 @@
     "LongRest": "Descanso Longo",
     "Never": "Nunca",
     "ShortRest": "Descanso Curto"
+  },
+  "Rider": {
+    "Activity": "Atividade Acoplada de Encantamento"
   },
   "Transfer": {
     "DisabledTooltip": "Este Encantamento está atualmente selecionado em uma ou mais das Atividades de Encantamento do seu Item, e portanto não pode ser aplicado diretamente ao Item.",
@@ -2945,7 +3024,7 @@
   },
   "Tab": {
     "Description": "Descrição",
-    "Loot": "Saque",
+    "Loot": "Espólio",
     "Members": "Membros"
   }
 },
@@ -3234,7 +3313,7 @@
     },
     "Price": {
       "Label": "Preço base",
-      "Hint": "Selecione qual ação deseja vender e insira o preço base acima."
+      "Hint": "Selecione qual estoque deseja vender e insira o preço base acima."
     },
     "Sell": {
       "Label": "Vender Estoque",
@@ -3304,8 +3383,14 @@
   }
 },
 
+"DND5E.FACTION": {
+  "Action": {
+    "AddMember": "Adicionar Membro"
+  }
+},
+
 "DND5E.FALLING": {
-  "DamageFlavor": "Caiu {distance}",
+  "DamageFlavor": "Cair {distance}",
   "MovementAction": "Cair",
   "Warning": {
     "NoLandingSurface": "Não é possível cair {name}, não há superfície abaixo deles."
@@ -3329,7 +3414,7 @@
       "items": {
         "max": {
           "label": "Limite de Itens",
-          "hint": "órmula para o número máximo de encantamentos deste tipo que podem estar ativos ao mesmo tempo."
+          "hint": "Fórmula para o número máximo de encantamentos deste tipo que podem estar ativos ao mesmo tempo."
         },
         "period": {
           "label": "Período de Substituição",
@@ -3355,7 +3440,7 @@
     "Label": "Característica de Classe",
     "ArcaneShot": "Disparo Arcano",
     "ArtificerInfusion": "Infusão de Artífice",
-    "ArtificerPlan": "Artificer Plan",
+    "ArtificerPlan": "Plano do Artífice",
     "ChannelDivinity": "Canalizar Divindade",
     "DefensiveTactic": "Tática Defensiva",
     "EldritchInvocation": "Invocação Mística",
@@ -3379,11 +3464,14 @@
     "Origin": "Talento de Origem"
   },
   "Monster": "Característica de Monstro",
-  "PietyTrait": "Talento de Piety",
-  "Species": "Característica de Espécie",
-  "SpeciesLegacy": "Característica de Raça",
+  "PietyTrait": "Talento de Piedade",
+  "Species": {
+    "Label": "Característica de Espécie",
+    "LabelLegacy": "Característica de Raça",
+    "Lineage": "Linhagem"
+  },
   "SupernaturalGift": {
-    "Label": "Dádiva Sombria",
+    "Label": "Dádiva Sobrenatural",
     "Blessing": "Bençãos",
     "Charm": "Encantos",
     "EpicBoon": "Dádiva Épica"
@@ -3440,6 +3528,7 @@
 "DND5E.Filter": "Filtro",
 "DND5E.FilterClear": "Limpar Filtros",
 "DND5E.FilterGroupCategory": "Agrupar por Categoria",
+"DND5E.FilterGroupFaction": "Agrupar por Facção",
 "DND5E.FilterGroupOrigin": "Agrupar por Origem",
 "DND5E.FilterGroupAction": "Agrupar por Ação",
 "DND5E.FilterNoSpells": "Nenhuma Magia encontrada com esses filtros.",
@@ -3495,7 +3584,7 @@
 "DND5E.FlagsReliableTalent": "Talento Confiável",
 "DND5E.FlagsReliableTalentHint": "Característica 'Talento Confiável' de Ladinos.",
 "DND5E.FlagsRemarkableAthlete": "Atleta Extraordinário",
-"DND5E.FlagsRemarkableAthleteHint": "Adiciona meia Proficiência (arredondada para cima) em Iniciativa e Testes de Habilidades físicos.",
+"DND5E.FlagsRemarkableAthleteHint": "Vantagem em rolagens de Iniciativa e testes de Atletismo.",
 "DND5E.FlagsRemarkableAthleteHintLegacy": "Meia Proficiência (arredondada para cima) em Testes de Habilidades físicos e Iniciativa.",
 "DND5E.FlagsWeaponCritThreshold": "Intervalo de Acerto Crítico com Armas",
 "DND5E.FlagsWeaponCritThresholdHint": "Um intervalo de Acerto Crítico expandido para Ataques com Armas.",
@@ -3557,13 +3646,13 @@
   },
   "PlaceMembers": "Colocar Membros",
   "Primary": {
-    "Remove": "Remover como Grupo Primário",
-    "Set": "Selecionar como Grupo Primário"
+    "Remove": "Remover como Party Primária",
+    "Set": "Definir como Party Primária"
   },
   "Type": "Tipo de Grupo",
   "TypeEncounter": "Encontro",
   "TypeGeneric": "Grupo",
-  "TypeParty": "Aventureiros",
+  "TypeParty": "Party",
   "Vehicle": {
     "Count": {
       "one": "Veículo",
@@ -3574,8 +3663,8 @@
     }
   },
   "Warning": {
-    "PhysicalItemOnly": "Apenas itens físicos são suportados.",
-    "PlaceMembers": "Erro ao posicionar os tokens na cena."
+    "PlaceMembers": "Erro ao posicionar os tokens na cena.",
+    "SupportedItemOnly": "Apenas itens físicos e de renome são aceitos."
   }
 },
 "DND5E.Habitat": {
@@ -3654,7 +3743,10 @@
       }
     }
   },
-  "HealingButton": "Cura",
+  "HealingButton": {
+    "Full": "Cura",
+    "Short": "Cura"
+  },
   "HealingRoll": "Rolagem de Cura",
   "Hint": "Cura uma criatura",
   "Title": "Cura",
@@ -3731,12 +3823,12 @@
 "DND5E.Ideals": "Ideais",
 "DND5E.Identified": "Identificado",
 "DND5E.Identifier": "Identificador",
+"DND5E.IdentifierCustom": "Identificador Personalizado",
 "DND5E.IdentifierError": "O identificador só pode conter letras (a-z), números (0-9), traços (-) e sublinhados (_).",
 "DND5E.Identify": "Identificar",
 "DND5E.Immunities": "Imunidades",
 "DND5E.Initiative": "Iniciativa",
 "DND5E.InitiativeAbbr": "Inic",
-"DND5E.InitiativeBonus": "Bônus de Iniciativa",
 "DND5E.InitiativeRoll": "Rolagem de Iniciativa",
 "DND5E.InitiativeConfig": "Configurar Iniciativa",
 "DND5E.InitiativeConfigHint": "Configure os modificadores e bônus de iniciativa que serão aplicados a este Ator.",
@@ -3849,10 +3941,12 @@
     "Focus": "Foco",
     "Gear": "Equipamento",
     "Heavy": "Pesada",
+    "Hydrating": "Hidratação",
     "Light": "Leve",
     "Loading": "Recarga",
     "Material": "Material",
     "Magical": "Mágica",
+    "Nutritious": "Nutrição",
     "Reach": "Alcance",
     "Reload": "Recarregar",
     "Returning": "Retorno",
@@ -3924,6 +4018,10 @@
     "Standard": "Idiomas Comuns"
   },
   "Communication": {
+    "Formatter": {
+      "Units": "{name} Unidades",
+      "Value": "{name} Alcance"
+    },
     "Label": "Comunicação à Distância",
     "Telepathy": "Telepatia"
   },
@@ -3977,11 +4075,14 @@
 
 "DND5E.LegendaryResistance": {
   "Action": {
-    "Resist": "Resistência Lendária"
+    "Resist": {
+      "Full": "Resistência Lendária",
+      "Short": "Resistir"
+    }
   },
   "Label": "Resistência Lendária",
   "LabelPl": "Resistências Lendárias",
-  "LairUses": "{normal}/Dia, or {lair}/Dia no Covil",
+  "LairUses": "{normal}/Dia, ou {lair}/Dia no Covil",
   "Max": "Resistências Lendárias Máximas",
   "Ordinal": {
     "one": "{n}ª Resistência Lendária",
@@ -3991,7 +4092,7 @@
   },
   "Remaining": "Resistências Lendárias Restantes",
   "Resisted": "Resistência Lendária Usada",
-  "Spent": "Eesistências Lendárias Gastas"
+  "Spent": "Resistências Lendárias Gastas"
 },
 
 "DND5E.Level": "Nível",
@@ -4027,7 +4128,7 @@
 "DND5E.Modifier": "Modificador",
 "DND5E.Multiple": "Múltiplo",
 "DND5E.Multiplier": "Multiplicador",
-"DND5E.MythicActionLabel": "Ação Mística",
+"DND5E.MythicActionLabel": "Ação Mítica",
 "DND5E.Name": "Nome de Personagem",
 "DND5E.NameUnidentified": "Nome Não Identificado",
 "DND5E.NoCharges": "Sem Cargas",
@@ -4101,12 +4202,12 @@
 "DND5E.PersonalityTraits": "Traços de Personalidade",
 
 "DND5E.PIETY": {
-  "Configure": "Configurar Piety",
-  "Label": "Piety",
+  "Configure": "Configurar Piedade",
+  "Label": "Piedade",
   "FIELDS": {
     "value": {
-      "label": "Pontuação de Piety",
-      "hint": "A pontuação atual de piety deste personagem."
+      "label": "Pontuação de Piedade",
+      "hint": "A pontuação atual de piedade deste personagem."
     }
   }
 },
@@ -4146,7 +4247,7 @@
     "InvalidLevel": "precisa ser pelo menos nível {level}",
     "Message": "{actor} {requirements} para pegar este {type}.",
     "MissingItem": "deve ter pego anteriormente {items}",
-    "NotRepeatable": "não devo ter pego isso antes."
+    "NotRepeatable": "não deve ter pego {name} antes"
   }
 },
 "DND5E.Price": "Preço",
@@ -4162,7 +4263,7 @@
 "DND5E.PropertyBase": "Base",
 "DND5E.PropertyTotal": "Total",
 "DND5E.Public": "Público",
-"DND5E.Quality": "Quantidade",
+"DND5E.Quality": "Qualidade",
 "DND5E.Quantity": "Quantidade",
 "DND5E.QuantityAbbr": "Qtd",
 "DND5E.QuantityFormula": "Fórmula de Quantidade",
@@ -4346,6 +4447,28 @@
   }
 },
 
+"DND5E.RENOWN": {
+  "Action": {
+    "AddModifier": "Adicionar Modificador de Renome",
+    "DeleteModifier": "Deletar Modificador de Renome"
+  },
+  "Empty": "Ainda não há modificadores de renome. Use o botão <i class=\"fas fa-plus\"></i> acima para adicionar um.",
+  "FIELDS": {
+    "modifiers": {
+      "element": {
+        "faction.label": "Facção",
+        "value": {
+          "label": "Valor",
+          "placeholder": "0"
+        }
+      },
+      "label": "Modificador"
+    }
+  },
+  "Search": "Pesquisar renome",
+  "Unknown": "Desconhecido"
+},
+
 "DND5E.Remaining": "Restante",
 "DND5E.RequiredMaterials": "Materiais Necessários",
 "DND5E.Requirements": "Requisitos",
@@ -4405,7 +4528,7 @@
   },
   "Request": {
     "AutoRest": {
-      "Hint": "Executa automaticamente o restante das ações para os atores selecionados do grupo, em vez de enviar uma solicitação REST aos jogadores.",
+      "Hint": "Executa automaticamente o descanso para os atores selecionados da party, em vez de enviar uma solicitação de descanso aos jogadores.",
       "Label": "Auto Descanso"
     },
     "Label": "Solicitar Descanso"
@@ -4425,7 +4548,7 @@
     }
   },
   "Warning": {
-    "OnlyByRequest": "As pausas só podem ser realizadas a pedido do Mestre de Jogo."
+    "OnlyByRequest": "As pausas só podem ser realizadas a pedido do GM."
   }
 },
 
@@ -4453,11 +4576,11 @@
     "rolls": {
       "ability": {
         "check": {
-          "bonus": { "label": "Bônus de Verificação de Habilidade Global" },
-          "max": { "label": "Máximo de Rolagem de Verificação de Habilidade Global" },
-          "min": { "label": "Mínimo de Rolagem de Verificação de Habilidade Global" },
-          "mode": { "label": "Modo de Vantagem de Verificação de Habilidade Global" },
-          "proficiency": { "label": "Proficiência de Verificação de Habilidade Global" }
+          "bonus": { "label": "Bônus de Teste de Habilidade Global" },
+          "max": { "label": "Máximo de Rolagem de Teste de Habilidade Global" },
+          "min": { "label": "Mínimo de Rolagem de Teste de Habilidade Global" },
+          "mode": { "label": "Modo de Vantagem de Teste de Habilidade Global" },
+          "proficiency": { "label": "Proficiência de Teste de Habilidade Global" }
         },
         "label": "Modificação de Rolagem de Habilidade",
         "save": {
@@ -4468,48 +4591,48 @@
           "proficiency": { "label": "Proficiência de Salvaguarda de Habilidade Global" }
         },
         "skill": {
-          "bonus": { "label": "Bônus de Verificação de Habilidade Global" },
-          "max": { "label": "Máximo de Rolagem de Verificação de Habilidade Global" },
-          "min": { "label": "Mínimo de Rolagem de Verificação de Habilidade Global" },
-          "mode": { "label": "Modo de Vantagem de Verificação de Habilidade Global" },
-          "proficiency": { "label": "Proficiência de Verificação de Habilidade Global" }
+          "bonus": { "label": "Bônus de Teste de Perícia Global" },
+          "max": { "label": "Máximo de Rolagem de Teste de Perícia Global" },
+          "min": { "label": "Mínimo de Rolagem de Teste de Perícia Global" },
+          "mode": { "label": "Modo de Vantagem de Teste de Perícia Global" },
+          "proficiency": { "label": "Proficiência de Teste de Perícia Global" }
         },
         "tool": {
-          "bonus": { "label": "Bônus de Verificação de Ferramenta Global" },
-          "max": { "label": "Máximo de Rolagem de Verificação de Ferramenta Global" },
-          "min": { "label": "Mínimo de Rolagem de Verificação de Ferramenta Global" },
-          "mode": { "label": "Modo de Vantagem de Verificação de Ferramenta Global" },
-          "proficiency": { "label": "Proficiência de Verificação de Ferramenta Global" }
+          "bonus": { "label": "Bônus de Teste de Ferramenta Global" },
+          "max": { "label": "Máximo de Rolagem de Teste de Ferramenta Global" },
+          "min": { "label": "Mínimo de Rolagem de Teste de Ferramenta Global" },
+          "mode": { "label": "Modo de Vantagem de Teste de Ferramenta Global" },
+          "proficiency": { "label": "Proficiência de Teste de Ferramenta Global" }
         }
       },
       "attack": {
         "bonus": { "label": "Bônus de Ataque Global" },
-        "label": "Modificação de Rolagem de Ataque",
-        "max": { "label": "Máximo de Rolagem de Ataque Global" },
-        "min": { "label": "Mínimo de Rolagem de Ataque Global" },
+        "label": "Modificação de Jogada de Ataque",
+        "max": { "label": "Máximo de Jogada de Ataque Global" },
+        "min": { "label": "Mínimo de Jogada de Ataque Global" },
         "mode": { "label": "Modo de Vantagem de Ataque Global" },
         "msak": {
           "bonus": { "label": "Bônus de Ataque Mágico Corpo a Corpo" },
-          "max": { "label": "Máximo de Rolagem de Ataque Mágico Corpo a Corpo" },
-          "min": { "label": "Mínimo de Rolagem de Ataque Mágico Corpo a Corpo" },
+          "max": { "label": "Máximo de Jogada de Ataque Mágico Corpo a Corpo" },
+          "min": { "label": "Mínimo de Jogada de Ataque Mágico Corpo a Corpo" },
           "mode": { "label": "Modo de Vantagem de Ataque Mágico Corpo a Corpo" }
         },
         "mwak": {
           "bonus": { "label": "Bônus de Ataque com Arma Corpo a Corpo" },
-          "max": { "label": "Máximo de Rolagem de Ataque com Arma Corpo a Corpo" },
-          "min": { "label": "Mínimo de Rolagem de Ataque com Arma Corpo a Corpo" },
+          "max": { "label": "Máximo de Jogada de Ataque com Arma Corpo a Corpo" },
+          "min": { "label": "Mínimo de Jogada de Ataque com Arma Corpo a Corpo" },
           "mode": { "label": "Modo de Vantagem de Ataque com Arma Corpo a Corpo" }
         },
         "rsak": {
           "bonus": { "label": "Bônus de Ataque Mágico à Distância" },
-          "max": { "label": "Máximo de Rolagem de Ataque Mágico à Distância" },
-          "min": { "label": "Mínimo de Rolagem de Ataque Mágico à Distância" },
+          "max": { "label": "Máximo de Jogada de Ataque Mágico à Distância" },
+          "min": { "label": "Mínimo de Jogada de Ataque Mágico à Distância" },
           "mode": { "label": "Modo de Vantagem de Ataque Mágico à Distância" }
         },
         "rwak": {
           "bonus": { "label": "Bônus de Ataque com Arma à Distância" },
-          "max": { "label": "Máximo de Rolagem de Ataque com Arma à Distância" },
-          "min": { "label": "Mínimo de Rolagem de Ataque com Arma à Distância" },
+          "max": { "label": "Máximo de Jogada de Ataque com Arma à Distância" },
+          "min": { "label": "Mínimo de Jogada de Ataque com Arma à Distância" },
           "mode": { "label": "Modo de Vantagem de Ataque com Arma à Distância" }
         }
       },
@@ -4531,11 +4654,11 @@
     }
   },
   "Formatter": {
-    "AdvantageMode": "{name} Modo de Vantagem",
-    "Bonus": "{name} Bônus de Rolagem",
-    "Maximum": "Máximo {name} Rolagem",
-    "Minimum": "Mínimo {name} Rolagem",
-    "ModifierAbility": "{name} Modificador de Habilidade"
+    "AdvantageMode": "Modo de Vantagem de {name}",
+    "Bonus": "Bônus de Rolagem de {name}",
+    "Maximum": "Rolagem Máxima de {name}",
+    "Minimum": "Rolagem Mínima de {name}",
+    "ModifierAbility": "Modificador de Habilidade de {name}"
   },
   "Generic": {
     "D20": {
@@ -4646,7 +4769,7 @@
       },
       "bonus": {
         "label": "Bônus de Salvaguarda",
-        "hint": "ônus adicionado a todos os testes de salvaguarda feitos usando esta atividade."
+        "hint": "Bônus adicionado a todos as salvaguardas feitas usando esta atividade."
       },
       "dc": {
         "label": "Classe de Dificuldade (CD)",
@@ -4670,7 +4793,7 @@
       }
     }
   },
-  "Hint": "Solicite ums salvaguarda com a opção de rolar o dano.",
+  "Hint": "Solicite uma salvaguarda com a opção de rolar o dano.",
   "OnSave": "Ao Passar",
   "Title": {
     "one": "Salvaguarda",
@@ -4705,25 +4828,26 @@
 "DND5E.Shape": "Forma",
 
 "DND5E.SheetClass": {
-  "ActiveEffect": "Ficha de Efeito Ativo 5e Padrão",
-  "AdventureImporter": "Ficha de Importador de Aventura 5e Padrão",
-  "Character": "Ficha de Personagem 5e Padrão",
-  "ClassSummary": "Ficha de Resumo de Classe 5e Padrão",
-  "Container": "Ficha de Recipiente 5e Padrão",
-  "DifficultTerrain": "Ficha de Terreno Difícil 5e Padrão",
-  "Encounter": "Ficha de Encontro 5e Padrão",
-  "Group": "Ficha de Grupo 5e Padrão",
-  "Item": "Ficha de Item 5e Padrão",
-  "JournalEntry": "Ficha de Jornal 5e Padrão",
-  "JournalEntryLegacy": "Ficha de Jornal 5e Padrão (Legado)",
-  "MapLocation": "Ficha de Mapa 5e Padrão",
-  "NPC": "Ficha de PNJs 5e Padrão",
-  "RollTable": "D&D 5e Roll Table Sheet",
-  "RotateArea": "Ficha de Rotacionar Área 5e Padrão",
-  "Rule": "Ficha de Regras 5e Padrão",
-  "SpellList": "Ficha de Lista de Magias 5e Padrão",
-  "Token": "Ficha de Token 5e Padrão",
-  "Vehicle": "Ficha de Veículo 5e Padrão"
+  "ActiveEffect": "Ficha de Efeito Ativo de D&D 5e",
+  "AdventureImporter": "Ficha de Importador de Aventura de D&D 5e",
+  "Character": "Ficha de Personagem de D&D 5e",
+  "ClassSummary": "Ficha de Resumo de Classe de D&D 5e",
+  "Container": "Ficha de Recipiente de D&D 5e",
+  "DifficultTerrain": "Ficha de Terreno Difícil de D&D 5e",
+  "Encounter": "Ficha de Encontro de D&D 5e",
+  "Faction": "Ficha de Facção de D&D 5e",
+  "Group": "Ficha de Grupo de D&D 5e",
+  "Item": "Ficha de Item de D&D 5e",
+  "JournalEntry": "Ficha de Diário de D&D 5e",
+  "JournalEntryLegacy": "Ficha de Diário de D&D 5e (Legado)",
+  "MapLocation": "Ficha de Mapa de D&D 5e",
+  "NPC": "Ficha de PNJs de D&D 5e",
+  "RollTable": "Ficha de Rolagem de Tabela de D&D 5e",
+  "RotateArea": "Ficha de Rotacionar Área de D&D 5e",
+  "Rule": "Ficha de Regras de D&D 5e",
+  "SpellList": "Ficha de Lista de Magias de D&D 5e",
+  "Token": "Ficha de Token de D&D 5e",
+  "Vehicle": "Ficha de Veículo de D&D 5e"
 },
 
 "DND5E.SheetModeEdit": "Editar",
@@ -4782,11 +4906,11 @@
     "Details": "Detalhes de {label}",
     "Bonuses": {
       "Label": "Bônus de {label}",
-      "Hint": "Esses bônus se aplicam a testes passivos e verificações feitas com {label}."
+      "Hint": "Esses bônus se aplicam a valores passivos e testes feitos com {label}."
     },
     "Global": {
       "Label": "Bônus Globais",
-      "Hint": "Esses bônus se aplicam a verificações feitas com qualquer perícia."
+      "Hint": "Esses bônus se aplicam a testes feitos com qualquer perícia."
     }
   }
 },
@@ -4866,8 +4990,8 @@
 },
 
 "DND5E.SourceItem": {
-  "Label": "Source Item",
-  "LockedHint": "This item's source is automatically determined by the granting item and cannot be changed."
+  "Label": "Item de Origem",
+  "LockedHint": "A origem deste item é determinada automaticamente pelo item que o concedeu e não pode ser alterada."
 },
 "DND5E.Special": "Especial",
 "DND5E.SpecialHint": "Valores especiais separados por ponto e vírgula.",
@@ -4890,8 +5014,8 @@
       "Cantrip": "{school} Truque",
       "CantripLegacy": "{school} truque",
       "Classes": "{levelSchool} ({classes})",
-      "Leveled": "Level {level} {school}",
-      "LeveledLegacy": "{levelOrdinal} nível {school}",
+      "Leveled": "Círculo {level} {school}",
+      "LeveledLegacy": "{levelOrdinal} círculo {school}",
       "Ritual": "{levelSchool} (ritual)"
     }
   }
@@ -4934,7 +5058,7 @@
         "label": "Um Terço Conjurador"
       },
       "Artificer": {
-        "label": "Artíficer"
+        "label": "Artífice"
       }
     },
     "Pact": {
@@ -4947,15 +5071,15 @@
   },
   "SLOTS": {
     "spell0": "Truques",
-    "spell1": "1º Nível",
-    "spell2": "2º Nível",
-    "spell3": "3º Nível",
-    "spell4": "4º Nível",
-    "spell5": "5º Nível",
-    "spell6": "6º Nível",
-    "spell7": "7º Nível",
-    "spell8": "8º Nível",
-    "spell9": "9º Nível"
+    "spell1": "1º Círculo",
+    "spell2": "2º Círculo",
+    "spell3": "3º Círculo",
+    "spell4": "4º Círculo",
+    "spell5": "5º Círculo",
+    "spell6": "6º Círculo",
+    "spell7": "7º Círculo",
+    "spell8": "8º Círculo",
+    "spell9": "9º Círculo"
   },
   "STATES": {
     "Unprepared": "Não Preparada",
@@ -5222,6 +5346,9 @@
     "Label": "Mudanças nas Criaturas",
     "Hint": "Mudanças que serão feitas na criatura que está sendo invocada. Qualquer @ as referências usadas nas fórmulas a seguir serão baseadas nas estatísticas do invocador. As estatísticas da criatura invocada podem ser referenciadas usando @summon (exemplo: @summon.attributes.hd.max para fazer referência à contagem de Dados de Vida da criatura)."
   },
+  "DamageChanges": {
+    "Label": "Alterações de Dano"
+  },
   "Hint": "Invocar uma nova criatura na cena.",
   "ItemChanges": {
     "Label": "Mudanças de Itens",
@@ -5302,7 +5429,10 @@
 
 "DND5E.TARGET": {
   "Action": {
-    "PlaceTemplate": "Colocar Modelo de Medida"
+    "PlaceTemplate": {
+      "Full": "Colocar Modelo de Medida",
+      "Short": "Área"
+    }
   },
   "Count": {
     "Any": "Qualquer",
@@ -5382,9 +5512,9 @@
       "Counted": {
         "any": "qualquer aliado",
         "each": "cada aliado",
-        "every": "todos aliados",
-        "one": "{number} aliado",
-        "other": "{number} aliados"
+        "every": "todo aliado",
+        "one": "aliado",
+        "other": "aliados"
       }
     },
     "Any": {
@@ -5393,8 +5523,8 @@
     "Circle": {
       "Label": "Círculo",
       "Counted": {
-        "one": "{number} círculo",
-        "other": "{number} círculos",
+        "one": "círculo",
+        "other": "círculos",
         "oneSized": "{sizes} Círculo",
         "otherSized": "{number} {sizes} Círculos"
       }
@@ -5402,8 +5532,8 @@
     "Cone": {
       "Label": "Cone",
       "Counted": {
-        "one": "{number} cone",
-        "other": "{number} cones",
+        "one": "cone",
+        "other": "cones",
         "oneSized": "{sizes} Cone",
         "otherSized": "{number} {sizes} Cones"
       }
@@ -5414,8 +5544,8 @@
         "any": "qualquer criatura",
         "each": "cada criatura",
         "every": "todas criaturas",
-        "one": "{number} criatura",
-        "other": "{number} criaturas"
+        "one": "criatura",
+        "other": "criaturas"
       }
     },
     "CreatureOrObject": {
@@ -5424,15 +5554,15 @@
         "any": "qualquer criatura ou objeto",
         "each": "cada criatura ou objeto",
         "every": "todas criaturas ou objetos",
-        "one": "{number} criatura ou objeto",
-        "other": "{number} criaturas ou objetos"
+        "one": "criatura ou objeto",
+        "other": "criaturas ou objetos"
       }
     },
     "Cube": {
       "Label": "Cubo",
       "Counted": {
-        "one": "{number} cubo",
-        "other": "{number} cubos",
+        "one": "cubo",
+        "other": "cubos",
         "oneSized": "{sizes} Cubo",
         "otherSized": "{number} {sizes} Cubos"
       }
@@ -5440,8 +5570,8 @@
     "Cylinder": {
       "Label": "Cilindro",
       "Counted": {
-        "one": "{number} cilindro",
-        "other": "{number} cilindros",
+        "one": "cilindro",
+        "other": "cilindros",
         "oneSized": "{sizes} Cilindro",
         "otherSized": "{number} {sizes} Cilindros"
       }
@@ -5449,8 +5579,8 @@
     "Emanation": {
       "Label": "Emanação",
       "Counted": {
-        "one": "{number} emanação",
-        "other": "{number} emanações",
+        "one": "emanação",
+        "other": "emanações",
         "oneSized": "{sizes} Emanação",
         "otherSized": "{number} {sizes} Emanações"
       }
@@ -5461,15 +5591,15 @@
         "any": "qualquer inimigo",
         "each": "cada inimigo",
         "every": "todos inimigos",
-        "one": "{number} inimigo",
-        "other": "{number} inimigos"
+        "one": "inimigo",
+        "other": "inimigos"
       }
     },
     "Line": {
       "Label": "Linha",
       "Counted": {
-        "one": "{number} linha",
-        "other": "{number} linhas",
+        "one": "linha",
+        "other": "linhas",
         "oneSized": "{sizes} Linha",
         "otherSized": "{number} {sizes} Linhas"
       }
@@ -5480,15 +5610,15 @@
         "any": "qualquer objeto",
         "each": "cada objeto",
         "every": "todos objetos",
-        "one": "{number} objeto",
-        "other": "{number} objetos"
+        "one": "objeto",
+        "other": "objetos"
       }
     },
     "Radius": {
       "Label": "Raio",
       "Counted": {
-        "one": "{number} raio",
-        "other": "{number} raios",
+        "one": "raio",
+        "other": "raios",
         "oneSized": "{sizes} Raio",
         "otherSized": "{number} {sizes} Raios"
       }
@@ -5511,15 +5641,15 @@
         "any": "qualquer espaço",
         "each": "cada espaço",
         "every": "todos espaços",
-        "one": "{number} espaço",
-        "other": "{number} espaços"
+        "one": "espaço",
+        "other": "espaços"
       }
     },
     "Sphere": {
       "Label": "Esfera",
       "Counted": {
-        "one": "{number} esfera",
-        "other": "{number} esferas",
+        "one": "esfera",
+        "other": "esferas",
         "oneSized": "{sizes} Esfera",
         "otherSized": "{number} {sizes} Esferas"
       }
@@ -5530,15 +5660,15 @@
         "any": "qualquer {special}",
         "each": "cada {special}",
         "every": "todos {special}",
-        "one": "{number} {special}",
-        "other": "{number} {special}"
+        "one": "{special}",
+        "other": "{special}"
       }
     },
     "Square": {
       "Label": "Quadrado",
       "Counted": {
-        "one": "{number} quadrado",
-        "other": "{number} quadrados",
+        "one": "quadrado",
+        "other": "quadrados",
         "oneSized": "{sizes} Quadrado",
         "otherSized": "{number} {sizes} Quadrados"
       }
@@ -5549,15 +5679,15 @@
         "any": "qualquer alvo",
         "each": "cada alvo",
         "every": "todos alvos",
-        "one": "{number} alvo",
-        "other": "{number} alvos"
+        "one": "alvo",
+        "other": "alvos"
       }
     },
     "Wall": {
       "Label": "Parede",
       "Counted": {
-        "one": "{number} parede",
-        "other": "{number} paredes",
+        "one": "parede",
+        "other": "paredes",
         "oneSized": "{sizes} Parede",
         "otherSized": "{number} {sizes} Paredes"
       }
@@ -5568,8 +5698,8 @@
         "any": "qualquer criatura voluntária",
         "each": "cada criatura voluntária",
         "every": "todas criaturas voluntárias",
-        "one": "{number} criatura voluntária",
-        "other": "{number} criaturas voluntárias"
+        "one": "criatura voluntária",
+        "other": "criaturas voluntárias"
       }
     }
   },
@@ -5634,7 +5764,7 @@
 "DND5E.TimeRound": "Rodadas",
 "DND5E.TimeTurn": "Turnos",
 "DND5E.TimeYear": "Anos",
-"DND5E.TMP": "VMT",
+"DND5E.TMP": "Temp",
 "DND5E.ToHit": "Para Acertar",
 
 "DND5E.TOKEN": {
@@ -5644,7 +5774,7 @@
     "LightDimRadius": "Raio da Luz Fraca"
   },
   "LockScale": {
-    "Hint": "Prevent a scaling adjustment from being applied to Token if Actor's size is Small.",
+    "Hint": "Impeça que um ajuste de escala seja aplicado ao Token caso o tamanho do Ator seja Pequeno.",
     "Label": "Travar Escala"
   },
   "LockSize": {
@@ -5668,10 +5798,10 @@
     "tools": {
       "element": {
         "roll": {
-          "bonus": { "label": "Bônus de Verificação de Ferramenta" },
-          "max": { "label": "Rolagem Máxima de Verificação de Ferramenta" },
-          "min": { "label": "Rolagem Mínima de Verificação de Ferramenta" },
-          "mode": { "label": "Modo de Vantagem de Verificação de Ferramenta" }
+          "bonus": { "label": "Bônus de Teste de Ferramenta" },
+          "max": { "label": "Rolagem Máxima de Teste de Ferramenta" },
+          "min": { "label": "Rolagem Mínima de Teste de Ferramenta" },
+          "mode": { "label": "Modo de Vantagem de Teste de Ferramenta" }
         }
       }
     }
@@ -5684,11 +5814,11 @@
     "Details": "Detalhes de {label}",
     "Bonuses": {
       "Label": "Bônus de {label}",
-      "Hint": "Esses bônus se aplicam a verificações feitas com {label}."
+      "Hint": "Esses bônus se aplicam a testes feitos com {label}."
     },
     "Global": {
       "Label": "Bônus Globais",
-      "Hint": "Esses bônus se aplicam a verificações feitas com qualquer ferramenta."
+      "Hint": "Esses bônus se aplicam a testes feitos com qualquer ferramenta."
     }
   }
 },
@@ -5837,7 +5967,7 @@
           "label": "Tipos de Criatura"
         },
         "uuid": {
-          "label": "Linked Actor"
+          "label": "Ator Anexado"
         }
       },
       "label": "Perfis de Transformação"
@@ -5993,7 +6123,7 @@
         "Label": "Bônus de Proficiência"
       },
       "Resistances": {
-        "Label": "Damage Resistances"
+        "Label": "Resistências de Dano"
       },
       "Saves": {
         "Label": "Proficiências em Salvaguardas"
@@ -6371,7 +6501,7 @@
       }
     }
   },
-  "Hint": "Faça uma rolagem de dados arbitrária ou indique que alguma outra ação foi realizad, não representada por outros tipos de atividade.",
+  "Hint": "Faça uma rolagem de dados arbitrária ou indique que alguma outra ação foi realizada, não representada por outros tipos de atividade.",
   "Title": "Usar"
 },
 
@@ -6380,7 +6510,7 @@
 "DND5E.VEHICLE": {
   "Action": {
     "Create": {
-      "Equipment": "Criar Equipmento",
+      "Equipment": "Criar Equipamento",
       "Feature": "Criar Característica",
       "Weapon": "Criar Arma"
     },
@@ -6444,7 +6574,7 @@
       "capacity": {
         "cargo": {
           "value": {
-            "label": "Cargo"
+            "label": "Carga"
           }
         },
         "label": "Capacidade"
@@ -6463,7 +6593,7 @@
     "traits": {
       "beam": {
         "value": {
-          "label": "Rajada"
+          "label": "Boca"
         }
       },
       "keel": {
@@ -6520,14 +6650,14 @@
     "Quality": "Mostrar Qualidade"
   },
   "Tabs": {
-    "Cargo": "Cargo",
+    "Cargo": "Carga",
     "CrewPassengers": "Tripulação & Passageiros"
   },
   "Type": {
-    "label": "Tipo de Veículo",
     "Air": {
       "label": "Veículo Aéreo"
     },
+    "label": "Tipo de Veículo",
     "Land": {
       "label": "Veículo Terrestre"
     },
@@ -6602,13 +6732,13 @@
       "hint": "Dados de dano intrínsecos da arma. O modificador de habilidade e os componentes de dano adicional serão aplicados automaticamente ao atacar."
     },
     "mastery": {
-      "label": "Mestria",
-      "hint": "Habilidade especial da arma desbloqueada por personagens com Mestria com Armas ou uma característica relacionada."
+      "label": "Maestria",
+      "hint": "Habilidade especial da arma desbloqueada por personagens com Maestria com Armas ou uma característica relacionada."
     }
   },
   "Mastery": {
     "Label": "Maestria em Arma",
-    "Flavor": "Mestria",
+    "Flavor": "Maestria",
     "Cleave": "Trespassar",
     "Graze": "Garantido",
     "Nick": "Ágil",
@@ -6655,15 +6785,15 @@
   "Settings": {
     "Label": "Configurações",
     "Metric": {
-      "Hint": "Swap to metric units as default for distances, weights, and volume.",
-      "Label": "Use Metric System"
+      "Hint": "Definir unidades métricas como padrão para distâncias, pesos e volume.",
+      "Label": "Usar Sistema Métrico"
     }
   },
   "Tab": {
-    "main": "Welcome",
-    "modules": "Official Content"
+    "main": "Bem-Vindo",
+    "modules": "Conteúdo Oficial"
   },
-  "Title": "Welcome to D&D 5e"
+  "Title": "Bem-Vindo ao D&D 5e"
 },
 
 "DND5E.WhisperedTo": "Sussurrado para",
@@ -6684,10 +6814,10 @@
   "CheckLong": "teste de {check}",
   "CheckUsing": "{check} usando {tool}",
   "DamageAverage": "{average} <span class=\"formula-group\">({formula})</span> {type}",
-  "DamageExtended": "<em>Acerto:</em> {damage} de dano",
   "DamageDouble": "{first} mais {second}",
+  "DamageExtended": "<em>Acerto:</em> {damage} de dano",
+  "DamageLong": "{damage} de dano",
   "DamageShort": "{formula} {type}",
-  "DamageLong": "{average} ({formula}) {type}",
   "DC": "CD {dc} {check}",
   "DCPassiveShort": "CD {dc} passiva de {check}",
   "DCPassiveLong": "valor passivo {check} de {dc} ou superior",
@@ -6732,6 +6862,7 @@
 },
 
 "EFFECT.DND5E": {
+  "StatusAntimagic": "Antimagia",
   "StatusBleeding": "Sangramento",
   "StatusBloodied": "Sangrando",
   "StatusBurning": "Combustão",
@@ -6824,10 +6955,10 @@
     "ItemHint": "Solte uma Classe aqui",
     "NoValidClass": "Nenhuma classe válida foi escolhida, pressione o botão Editar para adicionar uma classe.",
     "OptionalFeaturesCaption": "Características Opcionais de Classe",
-    "OptionalFeaturesDescription": "A seção seguinte contém opções de características de {class}. Essas características não são concedidas automaticamente, e você pode escolher um, alguns, ou todos ao critério do Mestre.",
+    "OptionalFeaturesDescription": "A seção seguinte contém opções de características de {class}. Essas características não são concedidas automaticamente, e você pode escolher um, alguns, ou todos ao critério do DM.",
     "SpellSlotLevel": "Círculo do Espaço",
     "SpellSlots": "Espaços de Magia",
-    "SpellSlotsPerSpellLevel": "—Espaços de Magia por Nível—",
+    "SpellSlotsPerSpellLevel": "—Espaços de Magia por Círculo—",
     "Style": {
       "Inferred": "Inferido da Fonte",
       "Legacy": "Legado",
@@ -6888,7 +7019,7 @@
 
 "KEYBINDINGS.DND5E.DragCopy": "Forçar cópia ao arrastar documento",
 "KEYBINDINGS.DND5E.DragMove": "Forçar mover ao arrastar documento",
-"KEYBINDINGS.DND5E.OpenCompendiumBrowser": "Abrir Navegador de Compendium",
+"KEYBINDINGS.DND5E.OpenCompendiumBrowser": "Abrir Navegador de Compêndio",
 "KEYBINDINGS.DND5E.SkipDialogAdvantage": "Pular Diálogo (Rolar com Vantagem/Crítico)",
 "KEYBINDINGS.DND5E.SkipDialogDisadvantage": "Pular Diálogo (Rolar com Desvantagem)",
 "KEYBINDINGS.DND5E.SkipDialogNormal": "Pular Diálogo",
@@ -7027,7 +7158,7 @@
   "ENCOUNTERS": {
     "Name": "Encontros",
     "EncounterPlacementBehavior": {
-      "Name": "Options de Colocação de Encontros",
+      "Name": "Opções de Colocação de Encontros",
       "Hint": "Configure se os membros do encontro devem ser adicionados ao combate ao serem colocados em uma cena.",
       "CreateCombatants": "Adicionar ao combate",
       "None": "Não Fazer Nada",
@@ -7071,8 +7202,8 @@
     }
   },
   "PIETY": {
-    "Hint": "Habilite o monitoramento opcional de Piety para personagens jogadores.",
-    "Name": "Pontuação de Piety"
+    "Hint": "Habilite o monitoramento opcional de Piedade para personagens jogadores.",
+    "Name": "Pontuação de Piedade"
   },
   "PERMISSIONS": {
     "AllowDamage": {
@@ -7080,11 +7211,11 @@
       "Name": "Permitir Aplicação de Dano por Jogadores"
     },
     "AllowEffects": {
-      "Hint": "Permitir que os jogadores usem o tray de aplicação de efeitos quando um ator que possuem é o alvo de um efeito.",
+      "Hint": "Permitir que os jogadores usem a bandeja de aplicação de efeitos quando um ator que possuem é o alvo de um efeito.",
       "Name": "Permitir Aplicação de Efeitos por Jogadores"
     },
     "AllowRests": {
-      "Hint": "Permitir que os jogadores descansem diretamente de suas fichas de personagem. Quando desativado, os jogadores só poderão descansar quando o Mestre solicitar.",
+      "Hint": "Permitir que os jogadores descansem diretamente de suas fichas de personagem. Quando desativado, os jogadores só poderão descansar quando o GM solicitar.",
       "Name": "Permitir Descansos Individuais"
     },
     "AllowSummoning": {
@@ -7095,6 +7226,10 @@
       "Hint": "Permitir que os jogadores transformem seus próprios atores. Os jogadores também devem ter a permissão principal de Criar Personagem para funcionar.",
       "Name": "Permitir Transformação"
     }
+  },
+  "RENOWN": {
+    "Hint": "Ative o rastreamento opcional de Renome para personagens e grupos.",
+    "Name": "Pontuações de Renome"
   },
   "RULESVERSION": {
     "Name": "Versão de Regras",
@@ -7155,7 +7290,7 @@
     }
   },
   "VISIBILITY": {
-    "Hint": "Várias opções de configuração que afetam a visibilidade de informações para os jogadores que o Mestre pode querer manter em segredo.",
+    "Hint": "Várias opções de configuração que afetam a visibilidade de informações para os jogadores que o DM pode querer manter em segredo.",
     "Label": "Configurar Visibilidade",
     "Name": "Visibilidade",
     "Attack": {
@@ -7173,7 +7308,7 @@
       "Player": "Mostrar apenas de outros jogadores"
     },
     "ItemDescriptions": {
-      "Hint": "Oculta as descrições dos itens de PNJs para os jogadores quando postados no chat pelo Mestre. Só oculta descrições para itens sem descrição específica para chat.",
+      "Hint": "Oculta as descrições dos itens de PNJs para os jogadores quando postados no chat pelo DM. Só oculta descrições para itens sem descrição específica para chat.",
       "Name": "Ocultar Descrições de PNJs"
     }
   }
